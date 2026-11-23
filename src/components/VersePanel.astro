@@ -54,7 +54,8 @@ const { title, urduTitle, urdu, roman, source, href, tone = "vellum" } = Astro.p
     font-size: 1.25rem;
     font-weight: 400;
   }
-  .verse-line { display: block; }
+  /* A misra that must wrap splits into even halves, not one stranded word. */
+  .verse-line { display: block; text-wrap: balance; }
   .urdu {
     margin-bottom: 14px;
     color: var(--ink);
