@@ -1,4 +1,5 @@
-// Recent news / activity feed, newest first.
+// Recent news / activity feed. Keep it newest first: the homepage shows the first
+// five entries in this order, and the build fails if a year rises from one entry to the next.
 //
 // REVIEW NOTE (for Fatima): seeded from items already public on this site (awards, talks,
 // papers, the SPARC project). Add new entries here over time - papers accepted, talks
@@ -58,6 +59,13 @@ export const news: NewsItem[] = [
     year: 2024,
     category: "Project",
     title: "Co-Investigator on a SPARC-funded catalysis project",
-    summary: "Design of catalytic materials and solvent environment to produce biorenewable chemicals (Ministry of Education).",
+    // PENDING G1: the end month is the one in research.ts until Fatima confirms it.
+    summary: "Design of catalytic materials and solvent environment to produce biorenewable chemicals (Ministry of Education). The two-year project was completed in March 2026.",
   },
 ];
+
+news.forEach((item, i) => {
+  if (i > 0 && item.year > news[i - 1].year) {
+    throw new Error(`news.ts is not newest first: "${item.title}" (${item.year}) follows an entry from ${news[i - 1].year}.`);
+  }
+});

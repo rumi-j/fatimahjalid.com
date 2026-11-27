@@ -1,6 +1,8 @@
 ---
 import { site } from "../data/site";
 import GirihMark from "./girih/GirihMark.astro";
+
+const contactRoutes = ["Research collaboration", "Student research enquiry", "Invited talk"];
 ---
 
 <footer id="contact" class="site-footer">
@@ -23,7 +25,10 @@ import GirihMark from "./girih/GirihMark.astro";
     <a href={site.links.scholar} target="_blank" rel="noreferrer">Google Scholar <span>↗</span></a>
     <a href={site.links.orcid} target="_blank" rel="noreferrer">ORCID <span>↗</span></a>
     <a href={site.links.blog} target="_blank" rel="noreferrer">Peace, my blog <span>↗</span></a>
-    <span>CV available on request</span>
+    <span class="footer-routes-label">Write about</span>
+    {contactRoutes.map((subject) => (
+      <a href={`mailto:${site.email}?subject=${encodeURIComponent(subject)}`}>{subject}</a>
+    ))}
   </div>
   <p class="footer-note">© {new Date().getFullYear()} fatimahjalid</p>
 </footer>

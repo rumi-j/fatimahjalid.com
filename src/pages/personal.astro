@@ -2,7 +2,6 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageIntro from "../components/PageIntro.astro";
 import VersePanel from "../components/VersePanel.astro";
-import GirihMark from "../components/girih/GirihMark.astro";
 import { blogPosts, books, hobbies } from "../data/personal";
 import { site } from "../data/site";
 ---
@@ -86,18 +85,6 @@ import { site } from "../data/site";
           </article>
         ))}
       </div>
-    </div>
-  </section>
-
-  <section class="section-shell photography-section">
-    <div>
-      <p class="eyebrow">Photography</p>
-      <h2>Things worth noticing.</h2>
-      <p>Landscapes, light, and fragments from ordinary days. A gallery will grow here slowly.</p>
-    </div>
-    <div class="reserved-niche">
-      <GirihMark size={30} />
-      <span>awaiting light</span>
     </div>
   </section>
 

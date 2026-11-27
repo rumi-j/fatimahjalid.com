@@ -7,16 +7,15 @@ import FolioLabel from "../components/FolioLabel.astro";
 import GirihMark from "../components/girih/GirihMark.astro";
 import SectionRule from "../components/girih/SectionRule.astro";
 import IlluminatedPanel from "../components/girih/IlluminatedPanel.astro";
-import { researchAreas, sponsoredProject } from "../data/research";
-import { accomplishments } from "../data/professional";
+import { researchAreas } from "../data/research";
 import { publications } from "../data/publications";
 import { news } from "../data/news";
 
 const latestPaper = [...publications]
   .filter((item) => item.type === "journal")
   .sort((a, b) => b.year - a.year)[0];
-const sortedAccomplishments = [...accomplishments].sort((a, b) => Number(b.year) - Number(a.year));
-const recentNews = [...news].sort((a, b) => b.year - a.year).slice(0, 4);
+// news.ts is kept newest first (it throws at build time if not); the homepage shows the first five.
+const recentNews = news.slice(0, 5);
 ---
 
 <BaseLayout>
@@ -76,7 +75,8 @@ const recentNews = [...news].sort((a, b) => b.year - a.year).slice(0, 4);
   <section class="section-shell home-news">
     <div class="section-heading">
       <FolioLabel folio="04" label="Activity log" />
-      <h2>What's new.</h2>
+      <h2>Recognition and news.</h2>
+      <a class="text-link" href="/about/#recognition">See the full record <span>↗</span></a>
     </div>
     <div class="timeline" data-reveal-stagger>
       {recentNews.map((item) => (
@@ -102,42 +102,9 @@ const recentNews = [...news].sort((a, b) => b.year - a.year).slice(0, 4);
     </div>
   </section>
 
-  <section class="feature-band">
-    <div class="section-shell project-feature">
-      <div>
-        <FolioLabel folio="05" label="Featured sponsored project" light />
-        <h2>{sponsoredProject.title}</h2>
-      </div>
-      <div class="project-meta">
-        <MicroNetwork seed={29} class="project-network" />
-        <p><strong>{sponsoredProject.agency}</strong></p>
-        <p>{sponsoredProject.role}</p>
-        <p>{sponsoredProject.period}</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-shell home-grid-section">
-    <div class="section-heading">
-      <FolioLabel folio="06" label="Along the way" />
-      <h2>Selected milestones.</h2>
-      <a class="text-link" href="/research/#highlights">View academic profile <span>↗</span></a>
-    </div>
-    <div class="highlight-grid" data-reveal-stagger>
-      {sortedAccomplishments.slice(0, 4).map((item) => (
-        <article class="highlight-card">
-          <span>{item.year}</span>
-          <h3>{item.title}</h3>
-          <p>{item.summary}</p>
-          {item.url && <a class="text-link" href={item.url} target="_blank" rel="noreferrer">Read more <span>↗</span></a>}
-        </article>
-      ))}
-    </div>
-  </section>
-
   <section class="section-shell latest-paper-section">
     <IlluminatedPanel tone="night" class="paper-colophon">
-      <FolioLabel folio="07" label="Latest publication" light />
+      <FolioLabel folio="05" label="Latest publication" light />
       <span class="colophon-year">{latestPaper?.year}</span>
       <h2>{latestPaper?.title}</h2>
       <p class="colophon-authors">{latestPaper?.authors}</p>
@@ -148,7 +115,7 @@ const recentNews = [...news].sort((a, b) => b.year - a.year).slice(0, 4);
 
   <section class="section-shell personal-invite">
     <div>
-      <FolioLabel folio="08" label="Beyond the work" />
+      <FolioLabel folio="06" label="Beyond the work" />
       <h2>Books, verses, walks, and a life of attention.</h2>
     </div>
     <a class="button button-outline" href="/personal/">Visit my personal corner</a>

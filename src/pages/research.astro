@@ -2,10 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageIntro from "../components/PageIntro.astro";
 import MicroNetwork from "../components/MicroNetwork.astro";
-import { researchAreas, sponsoredProject } from "../data/research";
-import { accomplishments, education, invitedTalks, memberships } from "../data/professional";
-
-const sortedAccomplishments = [...accomplishments].sort((a, b) => Number(b.year) - Number(a.year));
+import { researchAreas } from "../data/research";
 ---
 
 <BaseLayout
@@ -34,59 +31,10 @@ const sortedAccomplishments = [...accomplishments].sort((a, b) => Number(b.year)
     ))}
   </section>
 
-  <section class="section-shell project-panel">
-    <p class="eyebrow">Sponsored work</p>
-    <h2>{sponsoredProject.title}</h2>
-    <div class="project-panel-meta">
-      <p><strong>Funding</strong><span>{sponsoredProject.agency}</span></p>
-      <p><strong>Role</strong><span>{sponsoredProject.role}</span></p>
-      <p><strong>Timeline</strong><span>{sponsoredProject.period}</span></p>
-    </div>
-  </section>
-
-  <section id="highlights" class="section-shell timeline-section">
-    <div class="section-heading narrow">
-      <p class="eyebrow">Professional highlights</p>
-      <h2>A record of learning and contribution.</h2>
-    </div>
-    <div class="timeline">
-      {sortedAccomplishments.map((item) => (
-        <article>
-          <span>{item.year}</span>
-          <div>
-            <h3>{item.title}</h3>
-            <p class="muted">{item.issuer}</p>
-            <p>{item.summary}</p>
-            {item.url && <a class="text-link" href={item.url} target="_blank" rel="noreferrer">Read more <span>↗</span></a>}
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section class="section-shell two-column-details">
-    <div>
-      <p class="eyebrow">Education</p>
-      {education.map((item) => (
-        <article class="detail-item">
-          <span>{item.years}</span>
-          <h3>{item.title}</h3>
-          <p>{item.place}</p>
-          {item.note && <p class="small-note">{item.note}</p>}
-        </article>
-      ))}
-    </div>
-    <div>
-      <p class="eyebrow">Selected invited talks</p>
-      {invitedTalks.map((item) => (
-        <article class="detail-item">
-          <span>{item.year}</span>
-          <h3>{item.title}</h3>
-          <p>{item.place}</p>
-        </article>
-      ))}
-      <p class="eyebrow memberships-label">Memberships</p>
-      <p>{memberships.join(" · ")}</p>
-    </div>
+  <!-- The id stays because old links point at /research/#highlights. -->
+  <section id="highlights" class="section-shell research-record-link">
+    <p class="eyebrow">Academic record</p>
+    <p>Education, recognition, invited talks, memberships and sponsored work are on the About page.</p>
+    <a class="text-link" href="/about/#recognition">See the academic record <span>↗</span></a>
   </section>
 </BaseLayout>
