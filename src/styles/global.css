@@ -69,6 +69,11 @@ em { color: var(--rust); font-style: italic; }
 .home-news { padding-block: 30px 120px; }
 .home-news .small-note { margin-bottom: 4px; }
 .home-news .text-link { display: inline-block; margin-top: 8px; }
+/* Event photos under an activity-log entry: same gold-line vellum frame as the class photos. */
+.news-photos { grid-column: 2; display: grid; grid-template-columns: repeat(2,1fr); align-items: start; gap: 16px; max-width: 780px; margin-top: 4px; }
+.news-photo { margin: 0; padding: 7px; border: 1px solid var(--line-gold); background: var(--vellum); box-shadow: inset 0 0 0 3px rgba(184,137,46,.08); }
+.news-photo img { display: block; width: 100%; height: auto; filter: saturate(.9); }
+.news-photo figcaption { padding: 9px 4px 3px; color: var(--ink-soft); font-family: var(--mono); font-size: var(--text-label); letter-spacing: .08em; line-height: 1.5; text-transform: uppercase; }
 .section-heading { margin-bottom: 35px; }
 .section-heading h2 { max-width: 790px; margin-bottom: 13px; }
 .section-heading.narrow { max-width: 780px; }
@@ -405,6 +410,7 @@ em { color: var(--rust); font-style: italic; }
   .project-panel-meta { display: block; }
   .timeline-section { padding-bottom: 85px; }
   .timeline article { grid-template-columns: 65px 1fr; gap: 10px; }
+  .news-photos { grid-column: 1 / -1; grid-template-columns: 1fr; gap: 12px; margin-top: 8px; }
   .two-column-details { padding-block: 70px; }
   .two-column-details > div + div { margin-top: 45px; }
   .about-split { display: block; padding-bottom: 80px; }

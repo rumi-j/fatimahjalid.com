@@ -4,16 +4,71 @@
 // papers, the SPARC project). Add new entries here over time - papers accepted, talks
 // given, students joining, awards - to keep the homepage feeling current.
 
+import type { ImageMetadata } from "astro";
+import admdTalk from "../assets/news/admd-2026-talk.jpg";
+import admdParticipants from "../assets/news/admd-2026-participants.jpg";
+import ieiPanel from "../assets/news/iei-energy-conservation-day-2026-panel.jpg";
+import ieiGroup from "../assets/news/iei-energy-conservation-day-2026-group.jpg";
+
+// Photos are optional. Put the source file in src/assets/news/ (16:9, metadata stripped),
+// import it above, and describe it in `alt`. The home page shows up to two per entry.
+export type NewsPhoto = {
+  image: ImageMetadata;
+  alt: string;
+  caption: string;
+};
+
 export type NewsItem = {
   date: string; // human-readable, e.g. "Apr 2025"
   year: number; // for sorting
-  category: "Paper" | "Talk" | "Award" | "Feature" | "Project";
+  category: "Paper" | "Talk" | "Panel" | "Award" | "Feature" | "Project";
   title: string;
   summary: string;
   url?: string;
+  photos?: NewsPhoto[];
 };
 
 export const news: NewsItem[] = [
+  {
+    date: "Dec 2026",
+    year: 2026,
+    category: "Panel",
+    title: "Panellist on National Energy Conservation Day 2026",
+    summary: "Joined the panel discussion \"Energy Conservation Actions for Sustainable Development and Future\", organised by the Institution of Engineers (India), J&K State Centre, in Srinagar on 14 December.",
+    url: "https://scoopnews.in/iei-jksc-organises-panel-discussion-energy-conservation-sustainable-development/",
+    photos: [
+      {
+        image: ieiPanel,
+        alt: "Fatima Jalid, seated among the panellists, speaking into a hand-held microphone with an open notebook on her lap.",
+        caption: "Speaking on the panel",
+      },
+      {
+        image: ieiGroup,
+        alt: "Panellists and members of the Institution of Engineers (India), J&K State Centre, standing in the meeting hall; three people at the centre hold up copies of a printed booklet.",
+        caption: "With the panellists and IEI members",
+      },
+    ],
+  },
+  {
+    date: "Oct 2026",
+    year: 2026,
+    category: "Talk",
+    title: "Talk at ADMD 2026, Abu Dhabi",
+    summary: "Presented \"Unravelling Surface Reactivity in Catalysis: From DFT-Based Microkinetics to Data-Driven Catalyst Discovery\" at the Abu Dhabi School on Computational Materials Discovery, organised by IIT Delhi - Abu Dhabi and Sorbonne University Abu Dhabi, 19-23 October.",
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7531275862885761024",
+    photos: [
+      {
+        image: admdTalk,
+        alt: "Fatima Jalid presenting in a lecture room, slide clicker in hand, with a reaction-rate map on the screen behind her and the audience in the foreground.",
+        caption: "Presenting at IIT Delhi - Abu Dhabi",
+      },
+      {
+        image: admdParticipants,
+        alt: "The school's participants standing in a long row in the courtyard of Sorbonne University Abu Dhabi, in front of its domed main building.",
+        caption: "Participants at Sorbonne University Abu Dhabi",
+      },
+    ],
+  },
   {
     date: "Jun 2026",
     year: 2026,

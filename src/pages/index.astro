@@ -1,4 +1,5 @@
 ---
+import { Picture } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import NetworkHero from "../components/NetworkHero.astro";
 import MicroNetwork from "../components/MicroNetwork.astro";
@@ -97,6 +98,23 @@ const recentNews = [...news].sort((a, b) => b.year - a.year).slice(0, 4);
               </a>
             )}
           </div>
+          {item.photos && (
+            <div class="news-photos">
+              {item.photos.slice(0, 2).map((photo) => (
+                <figure class="news-photo">
+                  <Picture
+                    src={photo.image}
+                    alt={photo.alt}
+                    formats={["avif", "webp"]}
+                    widths={[360, 540, 720, 1080, 1440]}
+                    sizes="(max-width: 760px) 90vw, 382px"
+                    loading="lazy"
+                  />
+                  <figcaption>{photo.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
         </article>
       ))}
     </div>
