@@ -114,7 +114,6 @@ export const news: NewsItem[] = [
     year: 2024,
     category: "Project",
     title: "Co-Investigator on a SPARC-funded catalysis project",
-    // PENDING G1: the end month is the one in research.ts until Fatima confirms it.
     summary: "Design of catalytic materials and solvent environment to produce biorenewable chemicals (Ministry of Education). The two-year project was completed in March 2026.",
   },
 ];
