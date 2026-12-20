@@ -38,5 +38,6 @@ export const sponsoredProject = {
     "Design of Catalytic Materials and Solvent Environment to Produce Biorenewable Chemicals",
   agency: "SPARC, Ministry of Education",
   role: "Co-Investigator",
-  period: "April 2024 - March 2026 (two-year project)",
+  period: "April 2024 - March 2026",
+  status: "Completed",
 };

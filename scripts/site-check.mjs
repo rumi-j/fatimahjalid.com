@@ -450,6 +450,59 @@ const px = (n) => Math.round(n * 10) / 10;
   record("Every route at 1440 and 390: no console errors, no horizontal overflow, every <img> has alt, no visible \"CO2\"", failures, notes);
 }
 
+// 6. Structure (WP5): one news section on the homepage, the academic record on
+// About only, three contact routes in the footer, no empty photography panel.
+{
+  const failures = [];
+  const notes = [];
+  const { accomplishments, education, invitedTalks, memberships } = await import("../src/data/professional.ts");
+  const { sponsoredProject } = await import("../src/data/research.ts");
+  const text = {};
+  for (const route of ROUTES) {
+    const { context, page } = await open(route, DESKTOP);
+    text[route] = await page.evaluate(() => document.body.innerText);
+    if (route === "/") {
+      const home = await page.evaluate(() => ({
+        // The hero writes "folio 01" itself (twice); the sections use FolioLabel.
+        folios: [...new Set([...document.body.textContent.matchAll(/folio (\d\d)/g)].map((m) => m[1]))],
+        news: document.querySelectorAll(".home-news .timeline article").length,
+      }));
+      const want = ["01", "02", "03", "04", "05", "06"];
+      if (home.folios.join() !== want.join()) failures.push(`/: folio labels are ${home.folios.join(", ")}; expected ${want.join(", ")}`);
+      if (home.news !== 5) failures.push(`/: "Recognition and news" shows ${home.news} items; expected 5`);
+      const subjects = await page.evaluate(() =>
+        [...document.querySelectorAll(".site-footer a[href^='mailto:'][href*='subject=']")].map((a) => decodeURIComponent(a.href.split("subject=")[1])));
+      if (new Set(subjects).size !== 3) failures.push(`footer: ${new Set(subjects).size} distinct mail subjects (${subjects.join("; ")}); expected 3`);
+      notes.push(`folios ${home.folios.join(" ")}; footer subjects: ${subjects.join("; ")}`);
+    }
+    if (route === "/research/") {
+      const href = await page.evaluate(() => document.querySelector("#highlights a")?.getAttribute("href") ?? null);
+      if (href !== "/about/#recognition") failures.push(`/research/: #highlights should link to /about/#recognition, found ${href}`);
+    }
+    await context.close();
+  }
+  // innerText applies text-transform, so compare without case.
+  const count = (route, s) => text[route].toLowerCase().split(s.toLowerCase()).length - 1;
+  const record_ = [
+    ...accomplishments.map((a) => a.title),
+    ...education.map((e) => e.title),
+    ...invitedTalks.map((t) => t.title),
+    ...memberships,
+  ];
+  for (const s of record_) {
+    if (count("/research/", s) !== 0) failures.push(`/research/: still shows "${s}"`);
+    if (count("/about/", s) !== 1) failures.push(`/about/: "${s}" appears ${count("/about/", s)} times; expected 1`);
+    if (count("/", s) > 1) failures.push(`/: "${s}" appears ${count("/", s)} times`);
+  }
+  if (count("/research/", sponsoredProject.title) !== 0) failures.push("/research/: still shows the sponsored project");
+  if (count("/about/", sponsoredProject.title) !== 1) failures.push(`/about/: sponsored project appears ${count("/about/", sponsoredProject.title)} times; expected 1`);
+  if (count("/about/", "Completed") < 1) failures.push('/about/: the sponsored project is not marked "Completed"');
+  if (count("/", sponsoredProject.title) !== 0) failures.push("/: the homepage still presents the sponsored project");
+  for (const route of ROUTES) if (count(route, "awaiting light") !== 0) failures.push(`${route}: shows "awaiting light"`);
+  notes.push(`${record_.length} record titles checked on /, /about/ and /research/`);
+  record("Structure: folios 01 to 06, five news items, academic record on About only, three contact routes, no empty photography panel", failures, notes);
+}
+
 await browser.close();
 
 // Report.

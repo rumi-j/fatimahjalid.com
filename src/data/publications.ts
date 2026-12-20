@@ -21,6 +21,7 @@ export type Publication = {
 
 // Volume, issue, pages and article numbers were checked against Crossref on
 // 14 Nov 2026 (docs/crossref/2026-11-14/); ChemCatChem's were filled from it.
+// The three chapters' pages and DOIs were read from Crossref on 20 Dec 2026.
 export const publications: Publication[] = [
   {
     key: "Farooqi2026Microkinetic",
@@ -179,7 +180,9 @@ export const publications: Publication[] = [
     title:
       "Aqueous Phase Reforming of Biomass Derived Feedstocks - Towards the Design of Catalytic Systems for the Production of Hydrogen",
     venue: "Hydrogen Energy Production, Storage and Utilization",
-    url: "https://www.routledge.com/Hydrogen-Energy-Production-Storage-and-Utilization/Khan-Choudhary-Sharma/p/book/9781032393032",
+    pages: "111-129",
+    doi: "10.1201/9781003537816-7",
+    publisher: "CRC Press",
   },
   {
     key: "Jalid2024Biological",
@@ -188,7 +191,10 @@ export const publications: Publication[] = [
     authors: "Fatima Jalid, Aravi Muzaffar",
     title: "Biological and Chemical Stability of Coatings",
     venue: "Magnesium Alloys for Biomedical Applications: Advances and Challenges",
-    url: "https://www.routledge.com/Magnesium-Alloys-for-Biomedical-Applications-Advances-and-Challenges/Kumar-Ansari/p/book/9781032508818",
+    pages: "147-176",
+    doi: "10.1201/9781003400462-7",
+    editors: "Deepak Kumar, Nooruddin Ansari",
+    publisher: "CRC Press",
   },
   {
     key: "Muzaffar2024Mechanical",
@@ -198,12 +204,16 @@ export const publications: Publication[] = [
     title:
       "Mechanical, chemical, fatigue, and biological compatible properties of Mg alloys",
     venue: "Magnesium Alloys for Biomedical Applications: Advances and Challenges",
-    url: "https://www.routledge.com/Magnesium-Alloys-for-Biomedical-Applications-Advances-and-Challenges/Kumar-Ansari/p/book/9781032508818",
+    pages: "82-108",
+    doi: "10.1201/9781003400462-4",
+    editors: "Deepak Kumar, Nooruddin Ansari",
+    publisher: "CRC Press",
   },
   {
+    key: "Haider2023Electrodialytic",
     type: "patent",
     year: 2023,
-    authors: "Fatima Jalid and collaborators",
+    authors: "Mohammad Ali Haider, Anupam Shukla, Mohammad Imteyaz Alam, Fatima Jalid, Shubham Singh, Fasil Qayoom Mir",
     title:
       "Electrodialytic purification and recovery of fermentation derived cyclic esters for catalytic upgrading",
     venue: "Indian Patent",

@@ -3,7 +3,11 @@ import creIIAutumn2026 from "../assets/teaching/class-cre-ii-autumn-2026.jpg";
 import creEtMscps from "../assets/teaching/class-cre-et-mscps-2024-2026.jpg";
 
 export const courses = [
-  { title: "Chemical Reaction Engineering", terms: ["Autumn 2024", "Autumn 2025", "Autumn 2026"] },
+  { title: "Chemical Reaction Engineering II", terms: ["Autumn 2024", "Autumn 2025", "Autumn 2026"] },
+  {
+    title: "Applications of Machine Learning in Chemical, Environment and Energy Engineering",
+    terms: ["Autumn 2026"],
+  },
   {
     title: "Energy Technology",
     terms: ["Spring 2022", "Spring 2023", "Spring 2024", "Spring 2025"],
